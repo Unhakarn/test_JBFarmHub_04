@@ -1,0 +1,80 @@
+# =========================
+# Root .gitignore
+# (merged from frontend/.gitignore + .dockerignore)
+# =========================
+
+# VCS / editor
+.git
+.vs
+.vscode
+.DS_Store
+
+# dependencies
+**/node_modules/
+**/.pnp
+**/.pnp.*
+**/.yarn/*
+!**/.yarn/patches
+!**/.yarn/plugins
+!**/.yarn/releases
+!**/.yarn/versions
+
+# testing
+**/coverage/
+
+# next.js
+**/.next/
+**/out/
+**/build/
+**/dist/
+
+# production
+**/build/
+
+# misc
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files
+**/.env*.local
+**/.env.local
+**/.env*
+
+# vercel
+**/.vercel
+
+# typescript
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+
+# local tooling
+**/.agent/
+**/.agents/
+**/.cursor/
+**/.eslintcache
+**/.idea/
+
+# =========================
+# Backend / .NET
+# =========================
+**/bin/
+**/obj/
+**/.vs/
+**/TestResults/
+**/*.user
+**/*.suo
+**/*.sln.dotSettings.user
+#**/appsettings.Development.json
+**/appsettings.Local.json
+
+# =========================
+# Docker-specific ignores (from .dockerignore)
+# =========================
+# Unused in Docker builds (optional)
+SimulatorESP32
+MQTT_API_BACKEND

@@ -1,0 +1,66 @@
+services:
+
+  db:
+    image: postgres:15-alpine
+    container_name: jbfarmhub_db
+    restart: unless-stopped
+    ports:
+      - "8002:5432"
+    environment:
+      - POSTGRES_USER=Admin
+      - POSTGRES_PASSWORD=admin231
+      - POSTGRES_DB=FarmHubDB
+    volumes:
+      - jbfarmhub_postgres_data:/var/lib/postgresql/data
+    networks:
+      - jbfarmhub_network
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U Admin -d FarmHubDB" ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    
+  service:
+    container_name: jbfarmhub_server
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "127.0.0.1:8001:8001"
+    environment:
+      - ASPNETCORE_URLS=http://+:8001
+      - ConnectionStrings__DefaultConnection=Host=db;Port=5432;Database=FarmHubDB;Username=Admin;Password=admin231
+    networks:
+      - jbfarmhub_network
+    depends_on:
+      db:
+        condition: service_healthy
+  
+  web:
+    container_name: jbfarmhub_web
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        - NEXT_PUBLIC_API_URL=http://localhost:8001
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - NEXT_PUBLIC_API_URL=http://localhost:8001
+      - NODE_ENV=production
+      - NEXT_TELEMETRY_DISABLED=1
+    networks:
+      - jbfarmhub_network
+    depends_on:
+      - service
+
+volumes:
+  jbfarmhub_postgres_data:
+
+networks:
+  jbfarmhub_network:
+    name: jbfarmhub_network
+    driver: bridge
